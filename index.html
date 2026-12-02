@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RootsReconnect - Alumni Network</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        header { background: #667eea; color: white; padding: 1rem 0; position: fixed; width: 100%; top: 0; z-index: 1000; }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: bold; }
+        .nav-links { display: flex; gap: 2rem; }
+        .nav-links a { color: white; text-decoration: none; }
+        .btn { background: white; color: #667eea; padding: 8px 16px; border-radius: 5px; text-decoration: none; }
+        
+        .hero { background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 120px 0 80px; text-align: center; }
+        .hero h1 { font-size: 3rem; margin-bottom: 1rem; }
+        .hero p { font-size: 1.2rem; margin-bottom: 2rem; }
+        .btn-primary { background: white; color: #667eea; padding: 15px 30px; border-radius: 25px; text-decoration: none; font-weight: bold; margin: 0 10px; }
+        .btn-secondary { background: transparent; color: white; padding: 15px 30px; border: 2px solid white; border-radius: 25px; text-decoration: none; }
+        
+        .features { padding: 80px 0; background: #f8f9fa; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem; }
+        .feature-card { background: white; padding: 2rem; border-radius: 10px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .feature-card h3 { margin-bottom: 1rem; color: #667eea; }
+        
+        .stats { padding: 60px 0; background: white; }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; text-align: center; }
+        .stat h3 { font-size: 2.5rem; color: #667eea; margin-bottom: 0.5rem; }
+        
+        .cta { background: #667eea; color: white; padding: 80px 0; text-align: center; }
+        .cta h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+        .cta p { font-size: 1.2rem; margin-bottom: 2rem; }
+        
+        footer { background: #333; color: white; padding: 40px 0; text-align: center; }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">RootsReconnect</div>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+                <a href="auth.html" class="btn">Sign In</a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Connect with Your Alumni Network</h1>
+            <p>Join thousands of professionals building meaningful connections through AI-powered matching</p>
+            <a href="auth.html" class="btn-primary">Get Started Free</a>
+            <a href="#demo" class="btn-secondary">Learn More</a>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat">
+                    <h3>15,000+</h3>
+                    <p>Active Alumni</p>
+                </div>
+                <div class="stat">
+                    <h3>95%</h3>
+                    <p>Match Success</p>
+                </div>
+                <div class="stat">
+                    <h3>500+</h3>
+                    <p>Companies</p>
+                </div>
+                <div class="stat">
+                    <h3>50+</h3>
+                    <p>Countries</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 1rem;">Why Choose RootsReconnect?</h2>
+            <p style="text-align: center; color: #666;">Powerful features designed to accelerate your professional growth</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>AI-Powered Matching</h3>
+                    <p>Advanced algorithms analyze your profile to find perfect matches in your alumni network.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Career Intelligence</h3>
+                    <p>Get personalized insights about industry trends and career advancement opportunities.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Global Network</h3>
+                    <p>Connect with alumni worldwide across different industries and career stages.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Job Opportunities</h3>
+                    <p>Access exclusive job postings and get referrals from your network connections.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Mentorship Programs</h3>
+                    <p>Find mentors or become one. Share knowledge and accelerate career growth together.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Analytics Dashboard</h3>
+                    <p>Track your networking progress with detailed analytics and insights.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="container">
+            <h2>Ready to Expand Your Network?</h2>
+            <p>Join thousands of professionals already growing their careers with RootsReconnect</p>
+            <a href="auth.html" class="btn-primary">Start Networking Today</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 RootsReconnect. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

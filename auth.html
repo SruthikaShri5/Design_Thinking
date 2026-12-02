@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - RootsReconnect</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #667eea, #764ba2); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        
+        .auth-container { background: white; padding: 3rem; border-radius: 15px; box-shadow: 0 20px 60px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
+        .auth-header { text-align: center; margin-bottom: 2rem; }
+        .auth-header h1 { color: #333; margin-bottom: 0.5rem; }
+        .auth-header p { color: #666; }
+        
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: bold; color: #333; }
+        .form-group input, .form-group select, .form-group textarea { 
+            width: 100%; 
+            padding: 12px; 
+            border: 2px solid #e1e5e9; 
+            border-radius: 8px; 
+            font-size: 1rem; 
+            background: white;
+            color: #333;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { 
+            outline: none; 
+            border-color: #667eea; 
+            background: white;
+        }
+        
+        .btn-primary { width: 100%; padding: 12px; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; }
+        .btn-primary:hover { opacity: 0.9; }
+        
+        .form-footer { text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #e1e5e9; }
+        .form-footer a { color: #667eea; text-decoration: none; }
+        .form-footer a:hover { text-decoration: underline; }
+        
+        .tabs { display: flex; margin-bottom: 2rem; }
+        .tab { flex: 1; padding: 12px; text-align: center; background: #f8f9fa; border: none; cursor: pointer; }
+        .tab.active { background: #667eea; color: white; }
+        .tab:first-child { border-radius: 8px 0 0 8px; }
+        .tab:last-child { border-radius: 0 8px 8px 0; }
+        
+        .form-section { display: none; }
+        .form-section.active { display: block; }
+        
+        .checkbox-group { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+        .checkbox-label { display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; }
+        
+        .back-link { position: absolute; top: 2rem; left: 2rem; color: white; text-decoration: none; }
+        .back-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="back-link">← Back to Home</a>
+    
+    <div class="auth-container">
+        <div class="auth-header">
+            <h1>Welcome to RootsReconnect</h1>
+            <p>Sign in to your account or create a new one</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('login')">Sign In</button>
+            <button class="tab" onclick="showTab('register')">Register</button>
+        </div>
+
+        <!-- Login Form -->
+        <div id="login" class="form-section active">
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="loginEmail" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" required placeholder="Enter your password">
+                </div>
+                <button type="submit" class="btn-primary">Sign In</button>
+            </form>
+        </div>
+
+        <!-- Register Form -->
+        <div id="register" class="form-section">
+            <form onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="fullName" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="registerEmail" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="registerPassword" required placeholder="Create a password">
+                </div>
+                <div class="form-group">
+                    <label>Industry Sector</label>
+                    <select id="sector" required>
+                        <option value="technology">Technology</option>
+                        <option value="healthcare">Healthcare</option>
+                        <option value="finance">Finance</option>
+                        <option value="education">Education</option>
+                        <option value="manufacturing">Manufacturing</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Graduation Year</label>
+                    <input type="number" id="graduationYear" min="1950" max="2024" value="2020" required>
+                </div>
+                <div class="form-group">
+                    <label>Skills (comma-separated)</label>
+                    <textarea id="skills" rows="3" placeholder="e.g., Python, Machine Learning, Project Management"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Interests (comma-separated)</label>
+                    <textarea id="interests" rows="3" placeholder="e.g., AI Research, Startups, Mentorship"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Looking for:</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" value="networking"> Networking
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" value="mentorship"> Mentorship
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" value="job_opportunities"> Job Opportunities
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" value="collaboration"> Collaboration
+                        </label>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all sections
+            document.querySelectorAll('.form-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected section and activate tab
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        async function handleLogin(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!email || !password) {
+                alert('Please enter both email and password');
+                return;
+            }
+            
+            try {
+                const response = await fetch('http://localhost:8000/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username: email, password: password })
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    localStorage.setItem('token', data.access_token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    alert('Login successful!');
+                    window.location.href = 'dashboard.html';
+                } else {
+                    const errorData = await response.json().catch(() => ({ detail: 'Invalid credentials' }));
+                    alert(errorData.detail || 'Invalid credentials');
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                alert('Login failed. Please check if the backend server is running on port 8000.');
+            }
+        }
+
+        async function handleRegister(event) {
+            event.preventDefault();
+            
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            
+            if (!fullName || !email || !password) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            const formData = {
+                full_name: fullName,
+                email: email,
+                password: password,
+                role: 'student',
+                sector: document.getElementById('sector').value,
+                graduation_year: parseInt(document.getElementById('graduationYear').value),
+                skills: document.getElementById('skills').value.split(',').map(s => s.trim()).filter(s => s),
+                interests: document.getElementById('interests').value.split(',').map(i => i.trim()).filter(i => i),
+                looking_for: Array.from(document.querySelectorAll('input[type="checkbox"]:checked')).map(cb => cb.value)
+            };
+            
+            try {
+                const response = await fetch('http://localhost:8000/api/auth/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+                
+                if (response.ok) {
+                    alert('Registration successful! Logging you in...');
+                    
+                    // Auto login after registration
+                    const loginResponse = await fetch('http://localhost:8000/api/auth/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ username: formData.email, password: formData.password })
+                    });
+                    
+                    if (loginResponse.ok) {
+                        const data = await loginResponse.json();
+                        localStorage.setItem('token', data.access_token);
+                        localStorage.setItem('user', JSON.stringify(data.user));
+                        window.location.href = 'dashboard.html';
+                    } else {
+                        alert('Account created but login failed. Please sign in manually.');
+                        showTab('login');
+                    }
+                } else {
+                    const errorData = await response.json().catch(() => ({ detail: 'Registration failed' }));
+                    alert(errorData.detail || 'Registration failed. Please try again.');
+                }
+            } catch (error) {
+                console.error('Registration error:', error);
+                alert('Registration failed. Please check if the backend server is running on port 8000.');
+            }
+        }
+    </script>
+</body>
+</html>

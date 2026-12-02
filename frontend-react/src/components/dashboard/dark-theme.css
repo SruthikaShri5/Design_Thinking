@@ -1,0 +1,73 @@
+/* Dashboard Dark Theme Override */
+.home-dashboard,
+.matches-container,
+.analytics-container,
+.jobs-container,
+.events-container,
+.network-container,
+.profile-container {
+  background: #030303 !important;
+  min-height: 100vh;
+  color: #e5e7eb;
+}
+
+.welcome-banner {
+  background: linear-gradient(135deg, #9929EA, #FF5FCF) !important;
+}
+
+.stat-card-home,
+.match-card,
+.kpi-card,
+.job-card,
+.event-card,
+.connection-card,
+.profile-section,
+.activity-panel,
+.quick-actions-panel,
+.insights-panel-home,
+.chart-card {
+  background: rgba(15, 15, 15, 0.8) !important;
+  border: 1px solid rgba(153, 41, 234, 0.2) !important;
+  color: #e5e7eb;
+}
+
+.stat-card-home:hover,
+.match-card:hover,
+.job-card:hover,
+.event-card:hover,
+.connection-card:hover {
+  border-color: rgba(153, 41, 234, 0.5) !important;
+  box-shadow: 0 8px 30px rgba(153, 41, 234, 0.2) !important;
+}
+
+h2, h3, h4, .stat-details h3, .match-info h4, .panel-header h3 {
+  color: #ffffff !important;
+}
+
+p, .stat-details p, .match-info p, .activity-text {
+  color: #94a3b8 !important;
+}
+
+.btn-connect, .btn-apply, .btn-register, .btn-save, .btn-edit {
+  background: linear-gradient(135deg, #9929EA, #FF5FCF) !important;
+}
+
+.activity-item {
+  background: rgba(10, 10, 10, 0.6) !important;
+  border-left-color: #9929EA !important;
+}
+
+.insight-card-home, .stat-box, .stat-mini {
+  background: rgba(10, 10, 10, 0.6) !important;
+  border-color: rgba(153, 41, 234, 0.2) !important;
+}
+
+input, textarea, select {
+  background: rgba(10, 10, 10, 0.8) !important;
+  border-color: rgba(153, 41, 234, 0.3) !important;
+  color: #e5e7eb !important;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: #9929EA !important;
+}
